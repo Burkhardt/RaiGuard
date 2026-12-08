@@ -117,6 +117,9 @@ internal sealed class PitMutationAnalysis
 			if (symbol != null) state[symbol] = value;
 			return value;
 		}
+		if (expression is MemberAccessExpressionSyntax output && output.Name.Identifier.Text is "StandardOutput" or "Output"
+			&& Evaluate(output.Expression, state).Kind == "pit-get-result")
+			return new Value("snapshot-json");
 		if (expression is InvocationExpressionSyntax invocation) return Invoke(invocation, state);
 		if (expression is ElementAccessExpressionSyntax element)
 		{
@@ -193,6 +196,29 @@ internal sealed class PitMutationAnalysis
 		var receiver = access == null ? Unknown : Evaluate(access.Expression, state);
 		var arguments = invocation.ArgumentList.Arguments.Select(a => Evaluate(a.Expression, state)).ToArray();
 		if (method == null) return Unknown; // unresolved overloads do not establish a violation
+		if (IsType(method.ContainingType, "OsLib.PitsCommand") && method.Name is "Run" or "RunAsync")
+		{
+			var input = invocation.ArgumentList.Arguments.FirstOrDefault()?.Expression;
+			IEnumerable<ExpressionSyntax>? tokens = input switch
+			{
+				ImplicitArrayCreationExpressionSyntax array => array.Initializer.Expressions,
+				ArrayCreationExpressionSyntax array => array.Initializer?.Expressions,
+				CollectionExpressionSyntax list => list.Elements.OfType<ExpressionElementSyntax>().Select(e => e.Expression),
+				_ => null
+			};
+			if (tokens != null)
+			{
+				var argv = tokens.Select(Text).ToArray();
+				if (argv.FirstOrDefault() == "get" && !argv.Contains("--select")) return new Value("pit-get-result");
+			}
+		}
+		if (method.Name == "Parse" && IsType(method.ContainingType, "Newtonsoft.Json.Linq.JObject")
+			&& arguments.FirstOrDefault()?.Kind == "snapshot-json") return new Value("detached");
+		if (method.Name == "ToString" && receiver.Kind == "detached") return new Value("snapshot-json");
+		if (method.Name == "FromStandardInput" && IsType(method.ContainingType, "OsLib.PitsSeedRequest")
+			&& arguments.Length == 2 && arguments[1].Kind == "snapshot-json") return new Value("snapshot-seed");
+		if (method.Name is "Seed" or "SeedAsync" && IsType(method.ContainingType, "OsLib.PitsCommand")
+			&& arguments.FirstOrDefault()?.Kind == "snapshot-seed") Report("RAI011", invocation, "a detached full projection");
 		if (IsType(method.ContainingType, "JsonPit.Pit") && receiver.Kind == "pit")
 		{
 			if (method.Name is "Get" or "GetAt") return new Value(method.Name == "GetAt" ? "detached" : "live", receiver.Owner, Key(invocation.ArgumentList.Arguments.FirstOrDefault()?.Expression));

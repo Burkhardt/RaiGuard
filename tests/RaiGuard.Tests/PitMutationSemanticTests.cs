@@ -43,6 +43,8 @@ class Example {
 
 	[Theory]
 	[InlineData("var value = pit.GetAt(k, DateTimeOffset.UtcNow); var alias = value; pit.Add((PitItem)alias!);")]
+	[InlineData("var record = new PitItem((JObject)pit.Get(k).DeepClone()); record[\"Email\"] = \"new\"; pit.Add(record);")]
+	[InlineData("var cmd = new OsLib.PitsCommand(); var run = cmd.Run(new[] { \"get\", \"Person\", k }); var record = JObject.Parse(run.StandardOutput); record[\"Email\"] = \"new\"; cmd.Seed(OsLib.PitsSeedRequest.FromStandardInput(\"Person\", record.ToString()));")]
 	[InlineData("pit.Add(Detached(pit, k));")]
 	[InlineData("var value = pit.GetAt(k, DateTimeOffset.UtcNow); pit.Add(value); value = new PitItem(id);")]
 	[InlineData("var loaded = new List<PitItem> { pit.GetAt(k, DateTimeOffset.UtcNow) }; foreach(var value in loaded) pit.Add(value);")]
