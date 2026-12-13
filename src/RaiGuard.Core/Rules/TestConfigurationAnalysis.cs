@@ -82,7 +82,8 @@ internal static class TestConfigurationAnalysis
 				literal.Parent?.Parent?.Parent is not ImplicitElementAccessSyntax index ||
 				index.Parent is not AssignmentExpressionSyntax assignment ||
 				assignment.Right is not MemberAccessExpressionSyntax role ||
-				role.Name.Identifier.ValueText is not ("TestCloud" or "LiveCloud")) return false;
+				role.Name.Identifier.ValueText is not ("TestCloud" or "LiveCloud" or
+					"TestDataCloud" or "TestMediaCloud" or "LiveDataCloud" or "LiveMediaCloud")) return false;
 			var symbol = model?.GetSymbolInfo(role).Symbol;
 			return symbol != null ? symbol.ContainingType?.ToDisplayString() == "OsLib.Os"
 				: role.Expression.ToString() is "Os" or "OsLib.Os" or "global::OsLib.Os";

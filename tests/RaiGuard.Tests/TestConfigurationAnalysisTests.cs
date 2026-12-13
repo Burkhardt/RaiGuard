@@ -25,17 +25,23 @@ public sealed class TestConfigurationAnalysisTests
 	[Theory]
 	[InlineData("Os.TestCloud", 0)]
 	[InlineData("Os.LiveCloud", 0)]
+	[InlineData("Os.TestDataCloud", 0)]
+	[InlineData("Os.TestMediaCloud", 0)]
+	[InlineData("Os.LiveDataCloud", 0)]
+	[InlineData("Os.LiveMediaCloud", 0)]
+	[InlineData("Other.TestDataCloud", 1)]
 	[InlineData("\"OneDrive\"", 1)]
-	public void RAI021_AllowsExecCloudParam_WhenValueFromOsTestCloud(string value, int count)
+	public void RAI021_AllowsExecCloudParam_OnlyForOsCloudRoles(string value, int count)
 	{
 		foreach (var initializerType in new[] { "JObject", "System.Collections.Generic.Dictionary<string, object>" })
 		{
 			var compilation = Compile($$"""
 using OsLib;
-namespace OsLib { static class Os { public static string TestCloud => ""; public static string LiveCloud => ""; } }
-class JObject : System.Collections.Generic.Dictionary<string, object> { }
+using Newtonsoft.Json.Linq;
+static class Other { public static string TestDataCloud => "OneDrive"; }
 class ExecTests { object Seed() => new {{initializerType}} { ["cloud"] = {{value}} }; }
 """);
+			Assert.DoesNotContain(compilation.GetDiagnostics(), d => d.Severity == DiagnosticSeverity.Error);
 			Assert.Equal(count, Findings(compilation).Count);
 		}
 	}
