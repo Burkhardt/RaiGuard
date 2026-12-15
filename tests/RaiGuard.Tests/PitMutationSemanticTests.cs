@@ -42,6 +42,8 @@ class Example {
 	public void SiphoShapesRespectLiveContract(string name, string body) { Assert.False(string.IsNullOrEmpty(name)); Assert.Empty(Analyze(body)); }
 
 	[Theory]
+	[InlineData("var value = pit.GetWithout(k, new[] { id }); pit.Add(value);")]
+	[InlineData("var value = pit.Preview(new[] { id })[k]; pit.Add(value);")]
 	[InlineData("var value = pit.GetAt(k, DateTimeOffset.UtcNow); var alias = value; pit.Add((PitItem)alias!);")]
 	[InlineData("var record = new PitItem((JObject)pit.Get(k).DeepClone()); record[\"Email\"] = \"new\"; pit.Add(record);")]
 	[InlineData("var cmd = new OsLib.PitsCommand(); var run = cmd.Run(new[] { \"get\", \"Person\", k }); var record = JObject.Parse(run.StandardOutput); record[\"Email\"] = \"new\"; cmd.Seed(OsLib.PitsSeedRequest.FromStandardInput(\"Person\", record.ToString()));")]

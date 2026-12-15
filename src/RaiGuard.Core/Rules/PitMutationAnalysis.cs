@@ -221,7 +221,8 @@ internal sealed class PitMutationAnalysis
 			&& arguments.FirstOrDefault()?.Kind == "snapshot-seed") Report("RAI011", invocation, "a detached full projection");
 		if (IsType(method.ContainingType, "JsonPit.Pit") && receiver.Kind == "pit")
 		{
-			if (method.Name is "Get" or "GetAt") return new Value(method.Name == "GetAt" ? "detached" : "live", receiver.Owner, Key(invocation.ArgumentList.Arguments.FirstOrDefault()?.Expression));
+			if (method.Name == "Preview") return new Value("collection", element: new Value("detached", receiver.Owner));
+			if (method.Name is "Get" or "GetAt" or "GetWithout") return new Value(method.Name == "Get" ? "live" : "detached", receiver.Owner, Key(invocation.ArgumentList.Arguments.FirstOrDefault()?.Expression));
 			if (method.Name == "Add" && arguments.Length == 1)
 			{
 				var value = arguments[0];
