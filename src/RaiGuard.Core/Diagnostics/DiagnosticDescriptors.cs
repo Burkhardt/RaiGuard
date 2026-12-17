@@ -254,6 +254,15 @@ public static class DiagnosticDescriptors
 		description: "Tests must not replace, redirect or mutate the user's RAIkeep configuration. Resolve TestCloud from the real configuration and skip cloud tests when its drive is unavailable.",
 		helpLinkUri: "https://github.com/Burkhardt/RaiGuard/blob/main/ARCHITECTURE_RULES.md#rai021");
 
+	public static readonly DiagnosticDescriptor PitCoordination = new(
+		id: "RAI026",
+		title: "Preserve optimistic JsonPit ticket coordination",
+		messageFormat: "Do not lock or swap JsonPit files. Use Master.flag, recheck ownership and preserve competing changes.",
+		category: JsonPitCategory,
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true,
+		helpLinkUri: "https://github.com/Burkhardt/RaiGuard/blob/main/ARCHITECTURE_RULES.md#rai026");
+
 	public static readonly ImmutableArray<RuleGroup> Groups = ImmutableArray.Create(
 		new RuleGroup(
 			"OsLib",
@@ -262,11 +271,11 @@ public static class DiagnosticDescriptors
 		new RuleGroup(
 			"CloudSync",
 			"Cloud-drive replication invariants (CR022 in-place writes, CR040 sparse deltas, CR033 canonical path reservation, and reload safety)",
-			"RAI001", "RAI002", "RAI004", "RAI007", "RAI008", "RAI011", "RAI013", "RAI014", "RAI018", "RAI019", "RAI020", "RAI021"),
+			"RAI001", "RAI002", "RAI004", "RAI007", "RAI008", "RAI011", "RAI013", "RAI014", "RAI018", "RAI019", "RAI020", "RAI021", "RAI026"),
 		new RuleGroup(
 			"JsonPit",
 			"Open-world sparse Pit and PitItem persistence, temporal merge, protected lifecycle attributes, PitsCommand gates, and DateParseHandling.None",
-			"RAI006", "RAI008", "RAI011", "RAI012", "RAI013", "RAI014", "RAI015", "RAI018", "RAI019", "RAI020"),
+			"RAI006", "RAI008", "RAI011", "RAI012", "RAI013", "RAI014", "RAI015", "RAI018", "RAI019", "RAI020", "RAI026"),
 		new RuleGroup(
 			"CliCommand",
 			"Typed OsLib CLI command execution (PitsCommand, IorgCommand, RaidCommand, AmafuCommand) and external CLI seed reload safety",
@@ -302,6 +311,7 @@ public static class DiagnosticDescriptors
 		new RuleCatalogEntry("RAI018", ProhibitProcessFlagWriteOutsideWriteClaim, "Reads must not touch the ProcessFlagFile; only the write-claim path (TryAcquireMaster from Save/Store/Maintain/MergeChanges) may update it", "JsonPit", "CloudSync"),
 		new RuleCatalogEntry("RAI019", EnforceMasterTicketRelease, "Claim the ticket only with TryAcquireMaster and return it with ReturnClaim after Save()/Store(); never write the Master ticket directly", "JsonPit", "CloudSync"),
 		new RuleCatalogEntry("RAI020", WarnChangeFileCleanupAvoided, "Let the master clean up merged change files; use a declared RaiRuleExemption with justification in rare cases", "JsonPit", "CloudSync"),
+		new RuleCatalogEntry("RAI026", PitCoordination, "Use optimistic Master tickets and in-place persistence", "JsonPit", "CloudSync"),
 		new RuleCatalogEntry("RAI021", PreserveTestConfiguration, "Use the real RAIkeep configuration and its configured TestCloud; never substitute or mutate it in tests", "OsLib", "CloudSync")
 	);
 

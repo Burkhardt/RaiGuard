@@ -97,7 +97,8 @@ public sealed class RaiKeepArchitectureAnalyzer : DiagnosticAnalyzer
 		DiagnosticDescriptors.ProhibitProcessFlagWriteOutsideWriteClaim,
 		DiagnosticDescriptors.EnforceMasterTicketRelease,
 		DiagnosticDescriptors.WarnChangeFileCleanupAvoided,
-		DiagnosticDescriptors.PreserveTestConfiguration
+		DiagnosticDescriptors.PreserveTestConfiguration,
+		DiagnosticDescriptors.PitCoordination
 	);
 
 	public override void Initialize(AnalysisContext context)
@@ -169,6 +170,12 @@ public sealed class RaiKeepArchitectureAnalyzer : DiagnosticAnalyzer
 		if (includeSystemIoAndFormatting)
 		{
 			AnalyzeSystemIoSyntax(root, MatchesRule, AddFinding);
+		}
+
+		if (MatchesRule("RAI026"))
+		{
+			foreach (var location in PitCoordinationAnalysis.Find(root))
+				AddFinding(DiagnosticDescriptors.PitCoordination, location);
 		}
 
 		if (MatchesRule("RAI021"))

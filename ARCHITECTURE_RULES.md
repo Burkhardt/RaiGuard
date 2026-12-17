@@ -28,8 +28,8 @@ Rules are numbered continuously (`RAI001`–`RAI021`), while **Rule Groups** are
 | Group Set | Member Set (`RAIxxx`) | Description |
 | :--- | :--- | :--- |
 | **`OsLib`** | $\{ \text{RAI001, RAI002, RAI003, RAI004, RAI005, RAI006, RAI007, RAI008, RAI009, RAI021} \}$ | Path algebra (`RaiPath`/`RaiRelPath`), file/directory objects (`RaiFile`/`TextFile`), typed `CliCommand` execution, and sacred `Os.Config` |
-| **`CloudSync`** | $\{ \text{RAI001, RAI002, RAI004, RAI007, RAI008, RAI011, RAI013, RAI014, RAI018, RAI019, RAI020, RAI021} \}$ | Cloud-drive replication invariants (`CR022` in-place writes, `CR040` sparse deltas, `CR033` canonical path reservation, and reload safety) |
-| **`JsonPit`** | $\{ \text{RAI006, RAI008, RAI011, RAI012, RAI013, RAI014, RAI015, RAI018, RAI019, RAI020} \}$ | Open-world sparse `Pit` and `PitItem` persistence, temporal merge, protected lifecycle attributes, `PitsCommand` gates, and `DateParseHandling.None` |
+| **`CloudSync`** | $\{ \text{RAI001, RAI002, RAI004, RAI007, RAI008, RAI011, RAI013, RAI014, RAI018, RAI019, RAI020, RAI021, RAI026} \}$ | Cloud-drive replication invariants (`CR022` in-place writes, `CR040` sparse deltas, `CR033` canonical path reservation, and reload safety) |
+| **`JsonPit`** | $\{ \text{RAI006, RAI008, RAI011, RAI012, RAI013, RAI014, RAI015, RAI018, RAI019, RAI020, RAI026} \}$ | Open-world sparse `Pit` and `PitItem` persistence, temporal merge, protected lifecycle attributes, `PitsCommand` gates, and `DateParseHandling.None` |
 | **`CliCommand`** | $\{ \text{RAI006, RAI013} \}$ | Typed `OsLib` CLI command execution (`PitsCommand`, `IorgCommand`, `RaidCommand`, `AmafuCommand`) and external CLI seed reload safety |
 | **`RaiMedia`** | $\{ \text{RAI006, RAI008, RAI016, RAI017} \}$ | `RaiUtils.WordCase` (`CR019`), `RaiImage` (`ImageNamingConvention.Structured`, `IorgCommand`), and `RaiDiagram` (`DiagramBuilder` `baseItemId` per `CR025`, `RaidCommand`) |
 | **`Formatting`** | $\{ \text{RAI010} \}$ | Tab indentation (`\t`) and single-space token separation invariants |
@@ -444,3 +444,17 @@ exemption. No blanket test-assembly exemption is introduced.
 Do not replace parser-subject assertions with the safe parser: doing so erases
 the regression's contrast. Ordinary application parsing still uses the safe API.
 A run opt-in should use Os.RunSwitch instead of declaring an RAI007 exemption.
+
+## RAI026
+
+**Error in JsonPit and CloudSync.** Master.flag is the only shared ticket.
+The engine is also checked. A named JsonPit mutex, an auxiliary claim
+file, locking a pit stream or replacing a pit or Master.flag by rename
+violates optimistic arbitration. Use the ticket lifecycle in RAI019,
+recheck ownership and write in place. Private object synchronization
+and immutable ChangeFile creation remain valid.
+
+Run `rail check JsonPit --rule RAI026`. The rule recognizes specific APIs,
+path suffixes, simple local bindings and known ticket identifiers. Inspect
+indirect helpers and dynamic destinations during review. There is no
+automatic fix.
