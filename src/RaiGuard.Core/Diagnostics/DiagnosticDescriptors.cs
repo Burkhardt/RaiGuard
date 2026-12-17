@@ -263,6 +263,24 @@ public static class DiagnosticDescriptors
 		isEnabledByDefault: true,
 		helpLinkUri: "https://github.com/Burkhardt/RaiGuard/blob/main/ARCHITECTURE_RULES.md#rai026");
 
+	public static readonly DiagnosticDescriptor DirectPitAccess = new(
+		id: "RAI025",
+		title: "Use JsonPit for direct pit data access",
+		messageFormat: "Use JsonPit.Pit for .pit reads and writes so pending ChangeFiles and revision decisions are respected",
+		category: JsonPitCategory,
+		defaultSeverity: DiagnosticSeverity.Warning,
+		isEnabledByDefault: true,
+		helpLinkUri: "https://github.com/Burkhardt/RaiGuard/blob/main/ARCHITECTURE_RULES.md#rai025");
+
+	public static readonly DiagnosticDescriptor ItemTreeNaming = new(
+		id: "RAI024",
+		title: "Use RaiImage for ItemTree naming",
+		messageFormat: "{0}",
+		category: ArchitectureCategory,
+		defaultSeverity: DiagnosticSeverity.Warning,
+		isEnabledByDefault: true,
+		helpLinkUri: "https://github.com/Burkhardt/RaiGuard/blob/main/ARCHITECTURE_RULES.md#rai024");
+
 	public static readonly ImmutableArray<RuleGroup> Groups = ImmutableArray.Create(
 		new RuleGroup(
 			"OsLib",
@@ -275,7 +293,7 @@ public static class DiagnosticDescriptors
 		new RuleGroup(
 			"JsonPit",
 			"Open-world sparse Pit and PitItem persistence, temporal merge, protected lifecycle attributes, PitsCommand gates, and DateParseHandling.None",
-			"RAI006", "RAI008", "RAI011", "RAI012", "RAI013", "RAI014", "RAI015", "RAI018", "RAI019", "RAI020", "RAI026"),
+			"RAI006", "RAI008", "RAI011", "RAI012", "RAI013", "RAI014", "RAI015", "RAI018", "RAI019", "RAI020", "RAI025", "RAI026"),
 		new RuleGroup(
 			"CliCommand",
 			"Typed OsLib CLI command execution (PitsCommand, IorgCommand, RaidCommand, AmafuCommand) and external CLI seed reload safety",
@@ -283,7 +301,7 @@ public static class DiagnosticDescriptors
 		new RuleGroup(
 			"RaiMedia",
 			"RaiUtils.WordCase (CR019), RaiImage (ImageNamingConvention.Structured, IorgCommand), RaiDiagram (DiagramBuilder baseItemId per CR025, RaidCommand), and canonical MediaUrls (RAI017)",
-			"RAI006", "RAI008", "RAI016", "RAI017"),
+			"RAI006", "RAI008", "RAI016", "RAI017", "RAI024"),
 		new RuleGroup(
 			"Formatting",
 			"Tab indentation ('\\t') and single-space token separation invariants",
@@ -312,6 +330,8 @@ public static class DiagnosticDescriptors
 		new RuleCatalogEntry("RAI019", EnforceMasterTicketRelease, "Claim the ticket only with TryAcquireMaster and return it with ReturnClaim after Save()/Store(); never write the Master ticket directly", "JsonPit", "CloudSync"),
 		new RuleCatalogEntry("RAI020", WarnChangeFileCleanupAvoided, "Let the master clean up merged change files; use a declared RaiRuleExemption with justification in rare cases", "JsonPit", "CloudSync"),
 		new RuleCatalogEntry("RAI026", PitCoordination, "Use optimistic Master tickets and in-place persistence", "JsonPit", "CloudSync"),
+		new RuleCatalogEntry("RAI025", DirectPitAccess, "Use JsonPit.Pit for .pit data", "JsonPit"),
+		new RuleCatalogEntry("RAI024", ItemTreeNaming, "Use RaiImage to parse and compose ItemTree names and paths", "RaiMedia"),
 		new RuleCatalogEntry("RAI021", PreserveTestConfiguration, "Use the real RAIkeep configuration and its configured TestCloud; never substitute or mutate it in tests", "OsLib", "CloudSync")
 	);
 

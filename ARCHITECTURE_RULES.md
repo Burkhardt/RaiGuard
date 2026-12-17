@@ -445,6 +445,31 @@ Do not replace parser-subject assertions with the safe parser: doing so erases
 the regression's contrast. Ordinary application parsing still uses the safe API.
 A run opt-in should use Os.RunSwitch instead of declaring an RAI007 exemption.
 
+## RAI024
+
+Use RaiImage for ItemTree names and directory prefixes. This RaiMedia warning checks
+manual parsing and underscore composition reaching ImageTreeFile, ItemTreePath,
+ImageFile or RaiFile names. It also recognizes common ItemId slicing, delimiter
+and regex operations outside constructors. It follows simple prior assignments
+within blocks. It cannot prove arbitrary helper calls or branch-dependent values.
+
+Run `rail check <path> --rule RAI024`. Review each result. For a structured file,
+parse with `new ImageTreeFile(file, naming: ImageNamingConvention.Structured)`.
+For an existing storage ID use ItemTreePath.Topdir and Subdir or SubdirRoot.
+Use a rendering target for a rendition. The same text can have different meanings
+under Legacy, ItemTemplate and Structured, so no automatic fix is offered.
+
+The rule extends the existing rule selector to catch drift when naming conventions
+change. Broad bans on string operations would flag unrelated identifiers. Existing
+consumers can migrate one verified convention at a time without renaming files.
+
+## RAI025
+
+Direct access to a recognizable `.pit` file bypasses JsonPit replay, tickets
+and revision decisions. Use JsonPit for reads and writes. Review matches with
+`rail check <path> --rule RAI025`. Limit any justified suppression to the
+storage implementation and explain it at the call site.
+
 ## RAI026
 
 **Error in JsonPit and CloudSync.** Master.flag is the only shared ticket.
