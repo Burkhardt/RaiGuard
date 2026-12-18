@@ -17,11 +17,11 @@ See the [CR078 implementation report](https://github.com/Burkhardt/RAIkeep/blob/
 for the exact contract, verification and local candidate instructions. Publication
 remains gated on independent consumer acceptance and Rainer's manual release.
 
-## Latest Version 4.9.0
+## Latest Version 5.0.0
 
-Coordinated 4.9.0 release; public behavior is aligned with the synchronized platform.
+Coordinated 5.0.0 release; public behavior is aligned with the synchronized platform.
 
-Latest release notes: [RaiGuard 4.9.0 release notes](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v4.x/RaiGuard_RELEASE_NOTES_4.x.md#490).
+Latest release notes: [RaiGuard 5.0.0 release notes](https://github.com/Burkhardt/RAIkeep/blob/main/doc/releases/v5.x/RaiGuard_RELEASE_NOTES_5.x.md#500).
 
 ## Previous Versions
 
@@ -65,7 +65,7 @@ sudo dotnet tool update RaiGuard --tool-path /usr/local/bin
 To enforce guardrails during `dotnet build` and in IDEs, add the analyzer package to your `.csproj` or repository `Directory.Build.props`:
 
 ```xml
-<PackageReference Include="RaiGuard.Analyzer" Version="4.9.0">
+<PackageReference Include="RaiGuard.Analyzer" Version="5.0.0">
   <PrivateAssets>all</PrivateAssets>
   <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 </PackageReference>

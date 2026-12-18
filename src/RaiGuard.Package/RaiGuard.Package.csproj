@@ -3,7 +3,7 @@
 	<PropertyGroup>
 		<TargetFramework>netstandard2.0</TargetFramework>
 		<PackageId>RaiGuard.Analyzer</PackageId>
-		<Version>4.9.0</Version>
+		<Version>5.0.0</Version>
 		<Authors>Rainer Burkhardt</Authors>
 		<Copyright>© Rainer Burkhardt</Copyright>
 		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
