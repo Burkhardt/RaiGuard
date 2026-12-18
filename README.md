@@ -405,7 +405,7 @@ RaiGuard/
 │   ├── rail.csproj                       # ToolCommandName=rail, references all RAIkeep packages
 │   └── Program.cs                        # CLI parsing, Nerd Font phenotype, and analysis/refactoring engine
 │
-├── rail.Tests/                           # 2. CLI End-to-End Tests (net10.0)
+├── rail.Tests/                           # 2. CLI End-to-End Tests (net11.0)
 │   ├── rail.Tests.csproj
 │   └── RailCliTests.cs
 │
@@ -431,7 +431,7 @@ RaiGuard/
 │       └── RaiGuard.Package.csproj       # Packages analyzers into analyzers/dotnet/cs
 │
 ├── tests/
-│   └── RaiGuard.Tests/                   # 6. Unit Tests for Analyzers & Code Fixes (net10.0)
+│   └── RaiGuard.Tests/                   # 6. Unit Tests for Analyzers & Code Fixes (net11.0)
 │       ├── RaiGuard.Tests.csproj
 │       ├── SystemIoDirectoryAnalyzerTests.cs
 │       ├── SystemIoFileAnalyzerTests.cs

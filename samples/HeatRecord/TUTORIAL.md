@@ -14,7 +14,7 @@ This tutorial builds the **`HeatRecord`** sample application (`samples/HeatRecor
 
 ```text
 HeatRecord/
-├── HeatRecord.csproj         # .NET 10 console application referencing JsonPit & OsLib
+├── HeatRecord.csproj         # .NET 11 console application referencing JsonPit & OsLib
 ├── Program.cs                # 100% idiomatic, tab-indented, multi-city climate ingestion engine
 ├── Program.Naive.cs          # Intentional honeypot fixture exhibiting BCL anti-patterns
 └── TUTORIAL.md               # Master curriculum (this document)
@@ -33,10 +33,10 @@ gh repo clone Burkhardt/RAIkeep
 cd RAIkeep/RaiGuard
 ```
 
-Ensure your environment has the [.NET 10 SDK](https://dotnet.microsoft.com/) and Python 3.11+ installed:
+Ensure your environment has the [.NET 11 SDK](https://dotnet.microsoft.com/) and Python 3.11+ installed:
 
 ```bash
-dotnet --version   # 10.0.x
+dotnet --version   # 11.0.x
 python3 --version  # 3.11+
 ```
 

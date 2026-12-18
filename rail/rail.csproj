@@ -19,7 +19,7 @@
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<PackageReleaseNotes>Inspect all supplied source paths once; reject incomplete inputs before fixes; preserve JSON diagnostics and explicit exit codes (CR078).</PackageReleaseNotes>
 		<OutputType>Exe</OutputType>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<IsPackable>true</IsPackable>
