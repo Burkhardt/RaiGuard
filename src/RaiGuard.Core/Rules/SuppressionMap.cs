@@ -103,6 +103,7 @@ public sealed class SuppressionMap
 
 	public bool IsSuppressed(string ruleId, int position, int line)
 	{
+		if (ruleId == "RAI025") return false;
 		if (_fileIgnoresAll || (_fileIgnores?.Contains(ruleId) ?? false))
 		{
 			return true;

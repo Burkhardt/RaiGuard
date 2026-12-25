@@ -268,7 +268,8 @@ public static class DiagnosticDescriptors
 		title: "Use JsonPit for direct pit data access",
 		messageFormat: "Use JsonPit.Pit for .pit reads and writes so pending ChangeFiles and revision decisions are respected",
 		category: JsonPitCategory,
-		defaultSeverity: DiagnosticSeverity.Warning,
+		defaultSeverity: DiagnosticSeverity.Error,
+		customTags: new[] { WellKnownDiagnosticTags.NotConfigurable },
 		isEnabledByDefault: true,
 		helpLinkUri: "https://github.com/Burkhardt/RaiGuard/blob/main/ARCHITECTURE_RULES.md#rai025");
 

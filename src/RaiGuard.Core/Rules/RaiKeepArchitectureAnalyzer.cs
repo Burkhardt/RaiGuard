@@ -182,21 +182,8 @@ public sealed class RaiKeepArchitectureAnalyzer : DiagnosticAnalyzer
 
 		if (MatchesRule("RAI025") && semanticModel?.Compilation.AssemblyName != "JsonPit")
 		{
-			foreach (var call in root.DescendantNodes().OfType<InvocationExpressionSyntax>())
-			{
-				if (call.Expression is not MemberAccessExpressionSyntax operation ||
-					operation.Name.Identifier.ValueText is not ("ReadAllText" or "ReadAllBytes" or "ReadAllLines" or
-					"ReadAllTextAsync" or "ReadAllBytesAsync" or "WriteAllText" or "WriteAllBytes" or "WriteAllLines" or
-					"WriteAllTextAsync" or "WriteAllBytesAsync" or "Open" or "OpenRead" or "OpenWrite" or "Create"))
-					continue;
-				var arg = call.ArgumentList.Arguments.FirstOrDefault()?.Expression;
-				if (arg == null) continue;
-				var file = semanticModel?.GetConstantValue(arg).Value as string ??
-					(arg as LiteralExpressionSyntax)?.Token.ValueText ??
-					(arg as InterpolatedStringExpressionSyntax)?.Contents.LastOrDefault()?.ToString();
-				if (file?.EndsWith(".pit", StringComparison.OrdinalIgnoreCase) == true)
-					AddFinding(DiagnosticDescriptors.DirectPitAccess, call.GetLocation());
-			}
+			foreach (var location in DirectPitAnalysis.Find(root, semanticModel))
+				AddFinding(DiagnosticDescriptors.DirectPitAccess, location);
 		}
 
 		if (MatchesRule("RAI024"))

@@ -8,6 +8,7 @@ internal static class RuleExemptions
 {
 	internal static bool IsExempt(SemanticModel? model, int position, string ruleId)
 	{
+		if (ruleId == "RAI025") return false;
 		if (model == null) return false;
 		var type = model.Compilation.GetTypeByMetadataName("OsLib.RaiRuleExemptionAttribute");
 		if (type == null) return false;

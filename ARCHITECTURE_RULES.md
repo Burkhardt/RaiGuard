@@ -465,10 +465,13 @@ consumers can migrate one verified convention at a time without renaming files.
 
 ## RAI025
 
-Direct access to a recognizable `.pit` file bypasses JsonPit replay, tickets
+**Mandatory error.** Direct access to a recognizable `.pit` file bypasses JsonPit replay, tickets
 and revision decisions. Use JsonPit for reads and writes. Review matches with
-`rail check <path> --rule RAI025`. Limit any justified suppression to the
-storage implementation and explain it at the call site.
+`rail check <path> --rule RAI025`. The compiler analyzer exempts the JsonPit assembly.
+Consumer ignore comments, warning pragmas and RaiRuleExemption attributes
+cannot disable RAI025. Constant fragments, interpolation and the final
+component of Path.Combine or Path.Join can establish the suffix even when
+the directory is dynamic.
 
 ## RAI026
 

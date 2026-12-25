@@ -45,30 +45,39 @@ internal static class ItemTreeNamingAnalysis
 					Inspect(arg.Expression, new HashSet<SyntaxNode>(), model, Warn);
 				}
 			}
-			else if (node is ElementAccessExpressionSyntax access && IsId(access.Expression) &&
+			else if (node is ElementAccessExpressionSyntax access && IsId(access.Expression, model) &&
 				access.ArgumentList.Arguments.FirstOrDefault()?.Expression is RangeExpressionSyntax range &&
 				(Width(range.LeftOperand, model) || Width(range.RightOperand, model)))
 				Warn(access, Geometry);
 			else if (node is InvocationExpressionSyntax call && call.Expression is MemberAccessExpressionSyntax member)
 			{
 				var name = member.Name.Identifier.ValueText;
-				if (name == "Substring" && IsId(member.Expression) && call.ArgumentList.Arguments.Any(a => Width(a.Expression, model)))
+				if (name == "Substring" && IsId(member.Expression, model) && call.ArgumentList.Arguments.Any(a => Width(a.Expression, model)))
 					Warn(call, Geometry);
-				else if (Delimiter(call) && (IsId(member.Expression) || SplitsStemAndExtension(call, member)))
+				else if (Delimiter(call) && (IsId(member.Expression, model) || SplitsStemAndExtension(call, member)))
 					Warn(call, Parse);
-				else if (name is "Match" or "IsMatch" && call.ArgumentList.Arguments.Any(a => IsId(a.Expression)) &&
-					(member.Expression is InvocationExpressionSyntax factory && IsId(factory.Expression) || IsRegex(call, model)))
+				else if (name is "Match" or "IsMatch" && call.ArgumentList.Arguments.Any(a => IsId(a.Expression, model)) &&
+					(member.Expression is InvocationExpressionSyntax factory && IsId(factory.Expression, model) || IsRegex(call, model)))
 					Warn(call, Parse);
 			}
 			else if (node is InterpolatedStringExpressionSyntax text && Composed(text) &&
-				(text.Contents.OfType<InterpolationSyntax>().Any(i => IsId(i.Expression)) ||
+				(text.Contents.OfType<InterpolationSyntax>().Any(i => IsId(i.Expression, model)) ||
 				text.Ancestors().OfType<MethodDeclarationSyntax>().FirstOrDefault()?.Identifier.ValueText == "ItemId"))
 				Warn(text, Compose);
 		}
 	}
 
-	private static bool IsId(ExpressionSyntax expr) =>
-		expr.GetLastToken().ValueText.ToLowerInvariant() is "itemid" or "item_id" or "sourceitemid" or "targetitemid";
+	private static bool IsId(ExpressionSyntax expr, SemanticModel? model, int depth = 0)
+	{
+		if (model?.GetTypeInfo(expr).Type is { TypeKind: not TypeKind.Error, SpecialType: not SpecialType.System_String })
+			return false;
+		if (expr.GetLastToken().ValueText.ToLowerInvariant() is "itemid" or "item_id" or "sourceitemid" or "targetitemid")
+			return true;
+		return depth < 8 && expr is IdentifierNameSyntax &&
+			model?.GetSymbolInfo(expr).Symbol is ILocalSymbol local &&
+			local.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is VariableDeclaratorSyntax { Initializer.Value: { } value } &&
+			value.SyntaxTree == expr.SyntaxTree && IsId(value, model, depth + 1);
+	}
 
 	private static bool Width(ExpressionSyntax? expr, SemanticModel? model) =>
 		expr != null && (expr.ToString() is "8" or "10" || model == null && expr.ToString() == "Album8Length" ||
