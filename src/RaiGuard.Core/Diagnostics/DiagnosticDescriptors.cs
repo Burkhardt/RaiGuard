@@ -254,6 +254,15 @@ public static class DiagnosticDescriptors
 		description: "Tests must not replace, redirect or mutate the user's RAIkeep configuration. Resolve TestCloud from the real configuration and skip cloud tests when its drive is unavailable.",
 		helpLinkUri: "https://github.com/Burkhardt/RaiGuard/blob/main/ARCHITECTURE_RULES.md#rai021");
 
+	public static readonly DiagnosticDescriptor ImplicitDeletion = new(
+		id: "RAI049",
+		title: "Use explicit JsonPit deletion",
+		messageFormat: "Omit unchanged properties. Use DeleteProperty or DeletePropertyPath on the live item to delete.",
+		category: JsonPitCategory,
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true,
+		helpLinkUri: "https://github.com/Burkhardt/RaiGuard/blob/main/ARCHITECTURE_RULES.md#rai049");
+
 	public static readonly DiagnosticDescriptor PitCoordination = new(
 		id: "RAI026",
 		title: "Preserve optimistic JsonPit ticket coordination",
@@ -294,7 +303,7 @@ public static class DiagnosticDescriptors
 		new RuleGroup(
 			"JsonPit",
 			"Open-world sparse Pit and PitItem persistence, temporal merge, protected lifecycle attributes, PitsCommand gates, and DateParseHandling.None",
-			"RAI006", "RAI008", "RAI011", "RAI012", "RAI013", "RAI014", "RAI015", "RAI018", "RAI019", "RAI020", "RAI025", "RAI026"),
+			"RAI006", "RAI008", "RAI011", "RAI012", "RAI013", "RAI014", "RAI015", "RAI018", "RAI019", "RAI020", "RAI025", "RAI026", "RAI049"),
 		new RuleGroup(
 			"CliCommand",
 			"Typed OsLib CLI command execution (PitsCommand, IorgCommand, RaidCommand, AmafuCommand) and external CLI seed reload safety",
@@ -330,6 +339,7 @@ public static class DiagnosticDescriptors
 		new RuleCatalogEntry("RAI018", ProhibitProcessFlagWriteOutsideWriteClaim, "Reads must not touch the ProcessFlagFile; only the write-claim path (TryAcquireMaster from Save/Store/Maintain/MergeChanges) may update it", "JsonPit", "CloudSync"),
 		new RuleCatalogEntry("RAI019", EnforceMasterTicketRelease, "Claim the ticket only with TryAcquireMaster and return it with ReturnClaim after Save()/Store(); never write the Master ticket directly", "JsonPit", "CloudSync"),
 		new RuleCatalogEntry("RAI020", WarnChangeFileCleanupAvoided, "Let the master clean up merged change files; use a declared RaiRuleExemption with justification in rare cases", "JsonPit", "CloudSync"),
+		new RuleCatalogEntry("RAI049", ImplicitDeletion, "Use explicit deletion on the live item", "JsonPit"),
 		new RuleCatalogEntry("RAI026", PitCoordination, "Use optimistic Master tickets and in-place persistence", "JsonPit", "CloudSync"),
 		new RuleCatalogEntry("RAI025", DirectPitAccess, "Use JsonPit.Pit for .pit data", "JsonPit"),
 		new RuleCatalogEntry("RAI024", ItemTreeNaming, "Use RaiImage to parse and compose ItemTree names and paths", "RaiMedia"),

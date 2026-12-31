@@ -23,6 +23,27 @@ public class Cr116Tests
 		Assert.Equal(count, Analyze("RAI024", code).Count);
 
 	[Fact]
+	public void ExplicitDeletionRequiredForJsonPitOnly()
+	{
+		var hits = Analyze("RAI049", """
+			var pit = new Pit();
+			pit.Add(new PitItem("id", new { What = new { Target = (string)null } }));
+			pit["id"].SetProperty(new { F = (object)null });
+			const string json = "{\"F\":null}";
+			pit.Add(json);
+			var change = new PitItem("A");
+			change.DeleteProperty("F");
+			pit.Add(change);
+			pit["id"].SetProperty(new { Values = new object[] { null, new { A = (string)null } } });
+			pit["id"].DeleteProperty("F");
+			pit.Add("{\"Data\":[null,{\"x\":null}]}");
+			other.Add(new { F = (object)null });
+			""");
+		Assert.Equal(4, hits.Count);
+		Assert.All(hits, h => Assert.Equal(DiagnosticSeverity.Error, h.Descriptor.DefaultSeverity));
+	}
+
+	[Fact]
 	public void MandatoryPitErrorsSurviveBothIgnoreFormsAndPragmas()
 	{
 		var hits = Analyze("RAI025", """

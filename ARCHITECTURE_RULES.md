@@ -29,7 +29,7 @@ Rules are numbered continuously (`RAI001`–`RAI021`), while **Rule Groups** are
 | :--- | :--- | :--- |
 | **`OsLib`** | $\{ \text{RAI001, RAI002, RAI003, RAI004, RAI005, RAI006, RAI007, RAI008, RAI009, RAI021} \}$ | Path algebra (`RaiPath`/`RaiRelPath`), file/directory objects (`RaiFile`/`TextFile`), typed `CliCommand` execution, and sacred `Os.Config` |
 | **`CloudSync`** | $\{ \text{RAI001, RAI002, RAI004, RAI007, RAI008, RAI011, RAI013, RAI014, RAI018, RAI019, RAI020, RAI021, RAI026} \}$ | Cloud-drive replication invariants (`CR022` in-place writes, `CR040` sparse deltas, `CR033` canonical path reservation, and reload safety) |
-| **`JsonPit`** | $\{ \text{RAI006, RAI008, RAI011, RAI012, RAI013, RAI014, RAI015, RAI018, RAI019, RAI020, RAI026} \}$ | Open-world sparse `Pit` and `PitItem` persistence, temporal merge, protected lifecycle attributes, `PitsCommand` gates, and `DateParseHandling.None` |
+| **`JsonPit`** | $\{ \text{RAI006, RAI008, RAI011, RAI012, RAI013, RAI014, RAI015, RAI018, RAI019, RAI020, RAI026, RAI049} \}$ | Open-world sparse `Pit` and `PitItem` persistence, temporal merge, protected lifecycle attributes, `PitsCommand` gates, and `DateParseHandling.None` |
 | **`CliCommand`** | $\{ \text{RAI006, RAI013} \}$ | Typed `OsLib` CLI command execution (`PitsCommand`, `IorgCommand`, `RaidCommand`, `AmafuCommand`) and external CLI seed reload safety |
 | **`RaiMedia`** | $\{ \text{RAI006, RAI008, RAI016, RAI017} \}$ | `RaiUtils.WordCase` (`CR019`), `RaiImage` (`ImageNamingConvention.Structured`, `IorgCommand`), and `RaiDiagram` (`DiagramBuilder` `baseItemId` per `CR025`, `RaidCommand`) |
 | **`Formatting`** | $\{ \text{RAI010} \}$ | Tab indentation (`\t`) and single-space token separation invariants |
@@ -486,3 +486,10 @@ Run `rail check JsonPit --rule RAI026`. The rule recognizes specific APIs,
 path suffixes, simple local bindings and known ticket identifiers. Inspect
 indirect helpers and dynamic destinations during review. There is no
 automatic fix.
+
+## RAI049
+
+Implicit deletion in a Pit write is an error. Omit unchanged properties. To
+remove one nested property, use `pit[id].DeletePropertyPath("Who.A")` on the live item.
+The rule checks recognizable null patches and detached tombstones. Array
+contents are data. Dynamic input still requires runtime validation.

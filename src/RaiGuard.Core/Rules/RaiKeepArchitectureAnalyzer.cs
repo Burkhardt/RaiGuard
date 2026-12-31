@@ -100,6 +100,7 @@ public sealed class RaiKeepArchitectureAnalyzer : DiagnosticAnalyzer
 		DiagnosticDescriptors.PreserveTestConfiguration,
 		DiagnosticDescriptors.ItemTreeNaming,
 		DiagnosticDescriptors.DirectPitAccess,
+		DiagnosticDescriptors.ImplicitDeletion,
 		DiagnosticDescriptors.PitCoordination
 	);
 
@@ -173,6 +174,10 @@ public sealed class RaiKeepArchitectureAnalyzer : DiagnosticAnalyzer
 		{
 			AnalyzeSystemIoSyntax(root, MatchesRule, AddFinding);
 		}
+
+		if (MatchesRule("RAI049"))
+			foreach (var location in ImplicitDeletionAnalysis.Find(root, semanticModel))
+				AddFinding(DiagnosticDescriptors.ImplicitDeletion, location);
 
 		if (MatchesRule("RAI026"))
 		{
